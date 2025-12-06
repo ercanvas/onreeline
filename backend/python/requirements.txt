@@ -1,18 +1,24 @@
 # Flask Web Framework
-Flask==3.0.0
-Flask-CORS==4.0.0
+Flask>=3.0.0
+Flask-CORS>=4.0.0
+gunicorn
 
-# Web Scraping
-requests==2.31.0
-beautifulsoup4==4.12.2
-lxml==4.9.3
+# Web Scraping & APIs
+requests>=2.31.0
+beautifulsoup4>=4.12.2
+lxml>=4.9.3
+yt-dlp
+tweepy
 
-# Image Processing
-Pillow==10.1.0
-opencv-python==4.8.1.78
+# Image & Video Processing
+# Pillow 10.3.0+ required for Python 3.13 support
+Pillow>=10.3.0
+# Use headless OpenCV for server environments (smaller, no X11 deps)
+opencv-python-headless>=4.8.0
 
-# Environment Variables
-python-dotenv==1.0.0
+# Text to Speech
+gTTS
 
-# Utilities
-python-dateutil==2.8.2
+# Environment & Utilities
+python-dotenv>=1.0.0
+python-dateutil>=2.8.2
