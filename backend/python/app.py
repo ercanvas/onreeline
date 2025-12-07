@@ -2,7 +2,7 @@
 Flask API - Video Oluşturma Servisi
 Web scraping + Medya işleme + Video üretimi
 """
-from flask import Flask, request, jsonify, send_file
+from flask import Flask, request, jsonify, send_file, render_template
 from flask_cors import CORS
 from dotenv import load_dotenv
 load_dotenv() # .env dosyasını yükle
@@ -27,6 +27,10 @@ from social.twitter_uploader import upload_video_to_twitter
 # Flask app
 app = Flask(__name__)
 CORS(app)
+
+@app.route('/')
+def index():
+    return render_template('index.html')
 
 # Video oluşturma durumları
 video_jobs = {}
@@ -58,8 +62,17 @@ def create_video_async(job_id: str, params: Dict):
         weather_bg_query = f"{weather_condition} weather sky vertical"
         weather_bg_video = get_stock_video(weather_bg_query)
         
-        # Product: Stock Video
-        product_bg_video = get_stock_video("abstract technology background vertical blue")
+        # Product: Stock Video (Randomized for variety)
+        import random
+        product_bg_options = [
+            "abstract technology background vertical blue",
+            "modern product showcase background vertical",
+            "abstract futuristic background vertical",
+            "soft elegant vertical background loop",
+            "dynamic geometric background vertical"
+        ]
+        product_bg_query = random.choice(product_bg_options)
+        product_bg_video = get_stock_video(product_bg_query)
         
         # News: Real News Image (Background)
         news_bg_image = None

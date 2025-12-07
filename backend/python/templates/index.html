@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Generator</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: #1e293b;
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            box-sizing: border-box; 
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        button:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+            font-size: 0.875rem;
+        }
+
+        .success { background-color: #ecfdf5; color: #047857; }
+        .error { background-color: #fef2f2; color: #b91c1c; }
+        .loading { background-color: #eff6ff; color: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ AI Video Generator</h1>
+        <p class="subtitle">Complete the fields below to create and tweet a video.</p>
+
+        <form id="videoForm">
+            <div class="form-group">
+                <label for="city">City (Weather)</label>
+                <input type="text" id="city" name="city" placeholder="e.g. Istanbul" required>
+            </div>
+
+            <div class="form-group">
+                <label for="product">Product (Deal)</label>
+                <input type="text" id="product" name="product" placeholder="e.g. iPhone 15 Pro" required>
+            </div>
+
+            <div class="form-group">
+                <label for="news_index">News Theme</label>
+                <select id="news_index" name="news_index">
+                    <option value="0">World News (BBC)</option>
+                    <option value="1">Technology (BBC)</option>
+                </select>
+            </div>
+
+            <button type="submit" id="submitBtn">Generate Video 🚀</button>
+        </form>
+
+        <div id="status"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('videoForm');
+        const statusDiv = document.getElementById('status');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // UI Reset
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Generating... ⏳';
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'loading';
+            statusDiv.innerHTML = 'Request sent to API... Waiting for response.';
+
+            const data = {
+                city: document.getElementById('city').value,
+                product_query: document.getElementById('product').value,
+                news_index: parseInt(document.getElementById('news_index').value)
+            };
+
+            try {
+                // Post Request
+                const response = await fetch('/api/create-video', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    const jobId = result.job_id;
+                    statusDiv.innerHTML = `Job started! ID: <strong>${jobId}</strong><br>Processing video and tweeting... Please check Twitter in ~1 minute.`;
+                    
+                    // Optional: Poll for status here if desired
+                    monitorStatus(jobId);
+                } else {
+                    throw new Error(result.error || 'Server error');
+                }
+
+            } catch (error) {
+                statusDiv.className = 'error';
+                statusDiv.textContent = 'Error: ' + error.message;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Generate Video 🚀';
+            }
+        });
+
+        async function monitorStatus(jobId) {
+            const checkInterval = setInterval(async () => {
+                try {
+                    const res = await fetch(`/api/video-status/${jobId}`);
+                    const statusData = await res.json();
+                    
+                    statusDiv.innerHTML = `Status: <strong>${statusData.message}</strong> (${statusData.status})`;
+
+                    if (statusData.status === 'completed') {
+                        clearInterval(checkInterval);
+                        statusDiv.className = 'success';
+                        statusDiv.innerHTML = `✅ Video Created & Posted to Twitter!<br>Job ID: ${jobId}`;
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Generate Another 🚀';
+                    } else if (statusData.status === 'failed') {
+                        clearInterval(checkInterval);
+                        statusDiv.className = 'error';
+                        statusDiv.innerHTML = `❌ Failed: ${statusData.message}`;
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Retry 🚀';
+                    }
+                } catch (e) {
+                    console.error("Status check failed", e);
+                }
+            }, 3000); // Check every 3s
+        }
+    </script>
+</body>
+</html>

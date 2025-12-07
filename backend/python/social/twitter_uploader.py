@@ -2,11 +2,22 @@ import os
 import sys
 import time
 
+import logging
+
+# Loglama Ayarları (twitter.log dosyasına yazar)
+logging.basicConfig(
+    filename='twitter.log',
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    encoding='utf-8' # Türkçe karakterler için
+)
+
 # Tweepy kontrolü
 try:
     import tweepy
 except ImportError:
     tweepy = None
+    logging.error("Tweepy module not found")
 
 # Config erişimi için path ekle
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
@@ -75,8 +86,12 @@ def upload_video_to_twitter(video_path: str, caption: str) -> bool:
         response = client.create_tweet(text=caption, media_ids=[media.media_id])
         
         print(f"✅ Tweet başarıyla atıldı! ID: {response.data['id']}")
+        logging.info(f"Tweet başarıyla atıldı! ID: {response.data['id']}")
         return True
         
     except Exception as e:
         print(f"✗ Twitter yükleme hatası: {e}")
+        logging.error(f"Twitter yükleme hatası: {e}")
+        if hasattr(e, 'response') and e.response:
+             logging.error(f"API Response: {e.response.text}")
         return False
