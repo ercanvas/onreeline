@@ -26,4 +26,4 @@ RUN mkdir -p temp output assets/fonts assets/music
 EXPOSE 5000
 
 # Start Application using Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--timeout", "120", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--timeout", "120", "app:app"]

@@ -115,3 +115,40 @@
 2025-12-07 20:06:08,845 - INFO - 127.0.0.1 - - [07/Dec/2025 20:06:08] "GET /api/video-status/439a14c6 HTTP/1.1" 200 -
 2025-12-07 20:06:11,124 - ERROR - Twitter yükleme hatası: Failed to send request: ('Connection aborted.', ConnectionResetError(10054, 'Varolan bir bağlantı uzaktaki bir ana bilgisayar tarafından zorla kapatıldı', None, 10054, None))
 2025-12-07 20:06:12,148 - INFO - 127.0.0.1 - - [07/Dec/2025 20:06:12] "GET /api/video-status/439a14c6 HTTP/1.1" 200 -
+2025-12-07 20:09:42,640 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.135.30.146:5000
+2025-12-07 20:09:42,641 - INFO - [33mPress CTRL+C to quit[0m
+2025-12-07 20:09:42,643 - INFO -  * Restarting with stat
+2025-12-07 20:09:43,159 - WARNING -  * Debugger is active!
+2025-12-07 20:09:43,161 - INFO -  * Debugger PIN: 113-010-328
+2025-12-07 20:09:46,248 - INFO - 127.0.0.1 - - [07/Dec/2025 20:09:46] "GET / HTTP/1.1" 200 -
+2025-12-07 20:10:10,684 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:10] "[35m[1mPOST /api/create-video HTTP/1.1[0m" 202 -
+2025-12-07 20:10:13,700 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:13] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:17,006 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:17] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:19,697 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:19] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:23,018 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:23] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:26,004 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:26] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:29,111 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:29] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:32,423 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:32] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:35,117 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:35] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:38,431 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:38] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:41,582 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:41] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:44,176 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:44] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:47,425 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:47] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:50,134 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:50] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:53,508 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:53] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:56,290 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:56] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:10:59,473 - INFO - 127.0.0.1 - - [07/Dec/2025 20:10:59] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:02,455 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:02] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:05,113 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:05] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:08,424 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:08] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:11,111 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:11] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:14,433 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:14] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:17,126 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:17] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:20,436 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:20] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:23,116 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:23] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:26,438 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:26] "GET /api/video-status/743cac6b HTTP/1.1" 200 -
+2025-12-07 20:11:31,987 - INFO - Tweet başarıyla atıldı! ID: 1997715608285204779
+2025-12-07 20:11:33,932 - INFO - 127.0.0.1 - - [07/Dec/2025 20:11:33] "GET /api/video-status/743cac6b HTTP/1.1" 200 -

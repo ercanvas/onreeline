@@ -13,6 +13,12 @@ import threading
 from datetime import datetime
 from typing import Dict
 import traceback
+import gc
+import threading
+
+# Global limit for concurrent video processing to prevent OOM
+# 512MB RAM is tight, so we only allow 1 heavy video job at a time.
+processing_lock = threading.Semaphore(1)
 
 # Modüller
 from scrapers import get_weather_data, get_product_data, get_news_data
@@ -34,12 +40,16 @@ def index():
 
 # Video oluşturma durumları
 video_jobs = {}
+processing_lock = threading.RLock()
 
 
 def create_video_async(job_id: str, params: Dict):
+    processing_lock.acquire()
     try:
-        video_jobs[job_id]['status'] = 'processing'
-        video_jobs[job_id]['message'] = 'Fetching data (English sources)...'
+        # Wait for slot
+        with processing_lock:
+            video_jobs[job_id]['status'] = 'processing'
+            video_jobs[job_id]['message'] = 'Fetching data (English sources)...'
         
         print(f"\n[{job_id}] Processing started")
         
@@ -148,6 +158,15 @@ def create_video_async(job_id: str, params: Dict):
         traceback.print_exc()
         video_jobs[job_id]['status'] = 'failed'
         video_jobs[job_id]['message'] = f"Error: {str(e)}"
+    
+    finally:
+        # Memory Cleanup
+        print(f"[{job_id}] Cleaning up memory...")
+        gc.collect()
+        try:
+            processing_lock.release()
+        except RuntimeError:
+            pass
 
 
 @app.route('/api/health', methods=['GET'])

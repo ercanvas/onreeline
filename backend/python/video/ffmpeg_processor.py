@@ -116,6 +116,7 @@ def create_scene_video(
     
     cmd.extend([
         '-c:v', 'libx264',
+        '-preset', 'superfast',
         '-pix_fmt', 'yuv420p',
         '-t', str(duration),
         output_path

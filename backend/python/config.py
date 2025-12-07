@@ -13,8 +13,8 @@ OUTPUT_DIR = BASE_DIR / 'output'
 TEMP_DIR = BASE_DIR / 'temp'
 
 # Video Settings
-VIDEO_WIDTH = 1080
-VIDEO_HEIGHT = 1920
+VIDEO_WIDTH = 720
+VIDEO_HEIGHT = 1280
 VIDEO_FPS = 30
 SCENE_DURATION = 4  # Her sahne 4 saniye
 
