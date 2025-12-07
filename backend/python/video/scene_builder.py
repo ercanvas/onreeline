@@ -64,7 +64,7 @@ def create_weather_scene(weather_data: Dict, output_path: str, transparent_bg: b
     center_x = VIDEO_WIDTH // 2
     
     # "HAVA DURUMU" başlığı
-    image = add_text_to_image(image, "🌤 HAVA DURUMU", (center_x, 200), font_size=90, align='center', shadow=True)
+    image = add_text_to_image(image, "🌤 WEATHER BROADCAST", (center_x, 200), font_size=90, align='center', shadow=True)
     image = add_text_to_image(image, weather_data['city'].upper(), (center_x, 400), font_size=100, align='center', shadow=True)
     
     # Sıcaklık (büyük)
@@ -74,10 +74,10 @@ def create_weather_scene(weather_data: Dict, output_path: str, transparent_bg: b
     details_y = 950
     line_height = 80
     details = [
-        f"Hissedilen: {weather_data['feels_like']}°C",
-        f"Nem: {weather_data['humidity']}%",
-        f"Rüzgar: {weather_data['wind_speed']} km/s",
-        f"{weather_data['condition']}"
+        f"FEELS LIKE: {weather_data['feels_like']}°C",
+        f"HUMIDITY: {weather_data['humidity']}%",
+        f"WIND SPEED: {weather_data['wind_speed']} km/s",
+        f"CONDITION: {weather_data['condition']}"
     ]
     for detail in details:
         image = add_text_to_image(image, detail, (center_x, details_y), font_size=65, align='center', shadow=True)
@@ -98,7 +98,7 @@ def create_product_scene(product_data: Dict, output_path: str, transparent_bg: b
         
     center_x = VIDEO_WIDTH // 2
     
-    image = add_text_to_image(image, "🔥 ÖZEL FİYAT", (center_x, 150), font_size=90, align='center', shadow=True)
+    image = add_text_to_image(image, "🔥 SPECIAL PRICE", (center_x, 150), font_size=90, align='center', shadow=True)
     image = add_text_to_image(image, product_data['product_name'], (center_x, 300), font_size=70, align='center', shadow=True, max_width=VIDEO_WIDTH-100)
     
     # Görseli yerleştir
@@ -112,7 +112,7 @@ def create_product_scene(product_data: Dict, output_path: str, transparent_bg: b
     # İndirim oranı
     if product_data['discount_rate'] > 0:
         image = add_text_to_image(image, f"%{product_data['discount_rate']}", (center_x, content_start_y), font_size=180, align='center', shadow=True, color=(255, 255, 0))
-        image = add_text_to_image(image, "İNDİRİM", (center_x, content_start_y+180), font_size=80, align='center', shadow=True)
+        image = add_text_to_image(image, "DISCOUNT", (center_x, content_start_y+180), font_size=80, align='center', shadow=True)
         content_start_y += 300
     
     # Fiyat bilgileri
